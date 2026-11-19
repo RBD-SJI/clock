@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Order &amp; Chaos">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<title>Order &amp; Chaos Clock</title>
+<meta name="theme-color" content="#3E1517">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F4FA0}a:hover{color:#141413}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hand::placeholder{color:#D9D0BE;opacity:1}
+.hand:focus{outline:3px solid #C8452C;outline-offset:2px}
+</style>
+
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#3E1517}
+</style>
+</head>
+<body>
+
+<div id="art" style="position: absolute; left: 0; top: 0; transform-origin: 0 0; width: 1000px; height: 1000px; overflow: hidden; background: #3E1517; font-family: 'Space Grotesk', sans-serif">
+<svg width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-label="Abstract expressionist clock over glowing Rothko-like red and plum color fields, clock face with four yellow and blue pie charts at 12, 3, 6 and 9 o'clock" style="position: absolute; left: 0; top: 0">
+<defs>
+<filter id="rough" x="-15%" y="-15%" width="130%" height="130%">
+<feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="7" result="n"></feTurbulence>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="17" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+</filter>
+<filter id="rougher" x="-15%" y="-15%" width="130%" height="130%">
+<feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="12" result="n"></feTurbulence>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="36" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+</filter>
+<filter id="brush" x="-20%" y="-20%" width="140%" height="140%">
+<feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="3" result="warp"></feTurbulence>
+<feDisplacementMap in="SourceGraphic" in2="warp" scale="48" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+<feTurbulence type="fractalNoise" baseFrequency="0.6 0.03" numOctaves="2" seed="9" result="streak"></feTurbulence>
+<feColorMatrix in="streak" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.7" result="mask"></feColorMatrix>
+<feComposite in="d" in2="mask" operator="in"></feComposite>
+</filter>
+<filter id="knife" x="-10%" y="-30%" width="120%" height="160%">
+<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="21" result="w"></feTurbulence>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+<feTurbulence type="fractalNoise" baseFrequency="0.008 0.45" numOctaves="2" seed="5" result="streak"></feTurbulence>
+<feColorMatrix in="streak" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.75" result="mask"></feColorMatrix>
+<feComposite in="d" in2="mask" operator="in"></feComposite>
+</filter>
+<filter id="brush2" x="-25%" y="-25%" width="150%" height="150%">
+<feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="31" result="warp"></feTurbulence>
+<feDisplacementMap in="SourceGraphic" in2="warp" scale="75" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+<feTurbulence type="fractalNoise" baseFrequency="0.5 0.025" numOctaves="2" seed="17" result="streak"></feTurbulence>
+<feColorMatrix in="streak" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 1.8" result="mask"></feColorMatrix>
+<feComposite in="d" in2="mask" operator="in"></feComposite>
+</filter>
+<filter id="v4-soft" x="-20%" y="-20%" width="140%" height="140%">
+<feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="4" result="n"></feTurbulence>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+<feGaussianBlur in="d" stdDeviation="9"></feGaussianBlur>
+</filter>
+<filter id="v4-haze" x="-30%" y="-30%" width="160%" height="160%">
+<feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="9" result="n"></feTurbulence>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="30" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+<feGaussianBlur in="d" stdDeviation="24"></feGaussianBlur>
+</filter>
+<filter id="v4-grain" x="0" y="0" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="2" stitchTiles="stitch"></feTurbulence>
+<feColorMatrix type="saturate" values="0"></feColorMatrix>
+</filter>
+</defs>
+
+<g aria-hidden="true">
+<rect x="40" y="30" width="920" height="420" fill="#7A2420" opacity="0.9" filter="url(#v4-haze)"></rect>
+<rect x="70" y="55" width="860" height="370" fill="#9B3324" opacity="0.85" filter="url(#v4-soft)"></rect>
+<rect x="110" y="90" width="780" height="300" fill="#B4462A" opacity="0.35" filter="url(#v4-haze)"></rect>
+<rect x="60" y="468" width="880" height="64" fill="#C9632E" opacity="0.6" filter="url(#v4-soft)"></rect>
+<rect x="40" y="550" width="920" height="420" fill="#241011" opacity="0.92" filter="url(#v4-haze)"></rect>
+<rect x="75" y="575" width="850" height="370" fill="#2E1518" opacity="0.9" filter="url(#v4-soft)"></rect>
+<rect x="120" y="620" width="760" height="270" fill="#3A1C2A" opacity="0.5" filter="url(#v4-haze)"></rect>
+</g>
+
+<g aria-hidden="true">
+<path d="M-80,40 L260,-60 L300,120 L-40,230 Z" fill="#1F4FA0" opacity="0.55" filter="url(#brush2)"></path>
+<path d="M1080,700 L760,1080 L1080,1080 Z" fill="#141413" opacity="0.6" filter="url(#brush2)"></path>
+<path d="M-60,640 C60,700 -20,820 90,900 S40,1040 -40,1060" fill="none" stroke="#1F4FA0" stroke-width="70" stroke-linecap="round" opacity="0.8" filter="url(#brush2)"></path>
+<path d="M600,-60 C560,40 470,10 420,90 S300,60 240,-40" fill="none" stroke="#C8452C" stroke-width="50" stroke-linecap="round" opacity="0.85" filter="url(#brush2)"></path>
+<path d="M1060,260 C960,320 1000,380 1070,420" fill="none" stroke="#141413" stroke-width="45" stroke-linecap="round" opacity="0.9" filter="url(#brush2)"></path>
+<path d="M30,980 C120,900 200,1000 300,930 C380,880 420,990 520,950" fill="none" stroke="#F2C12E" stroke-width="22" stroke-linecap="round" opacity="0.9" filter="url(#brush2)"></path>
+<path d="M860,40 C920,90 880,150 950,190 C1000,220 960,280 1000,300 M40,420 C80,380 20,340 70,300" fill="none" stroke="#141413" stroke-width="7" stroke-linecap="round" filter="url(#rougher)"></path>
+<path d="M940,620 L990,700 M960,600 L1000,660 M60,140 L120,100 M40,170 L110,120" fill="none" stroke="#141413" stroke-width="5" stroke-linecap="round" filter="url(#rough)"></path>
+
+<path d="M-20,560 C80,420 40,300 140,200" fill="none" stroke="#F2C12E" stroke-width="120" stroke-linecap="round" opacity="0.9" filter="url(#brush2)"></path>
+<path d="M880,-30 C820,200 980,380 900,640" fill="none" stroke="#1F4FA0" stroke-width="110" stroke-linecap="round" opacity="0.85" filter="url(#brush2)"></path>
+<path d="M60,880 C260,800 420,960 700,860 S940,820 1040,900" fill="none" stroke="#C8452C" stroke-width="85" stroke-linecap="round" opacity="0.85" filter="url(#brush2)"></path>
+<path d="M-40,170 C200,80 380,250 620,130 S960,50 1060,110" fill="none" stroke="#141413" stroke-width="60" stroke-linecap="round" opacity="0.9" filter="url(#brush2)"></path>
+<path d="M720,950 C760,905 800,965 840,915 C880,865 900,955 960,905" fill="none" stroke="#141413" stroke-width="6" stroke-linecap="round" filter="url(#rough)"></path>
+<path d="M940,960 C700,700 980,520 760,300 S560,40 700,-40" fill="none" stroke="#F2C12E" stroke-width="34" stroke-linecap="round" opacity="0.75" filter="url(#brush2)"></path>
+<path d="M-60,980 L320,620" fill="none" stroke="#141413" stroke-width="28" stroke-linecap="round" opacity="0.85" filter="url(#brush2)"></path>
+<path d="M1040,420 C880,470 940,560 1060,600" fill="none" stroke="#C8452C" stroke-width="40" stroke-linecap="round" opacity="0.8" filter="url(#brush2)"></path>
+<path d="M120,40 C200,140 60,200 170,290 C260,360 120,420 60,380" fill="none" stroke="#141413" stroke-width="9" stroke-linecap="round" filter="url(#rougher)"></path>
+<path d="M30,60 C90,20 120,110 190,50" fill="none" stroke="#1F4FA0" stroke-width="8" stroke-linecap="round" filter="url(#rough)"></path>
+</g>
+
+<rect x="0" y="0" width="1000" height="1000" filter="url(#v4-grain)" opacity="0.07" aria-hidden="true"></rect>
+
+<g aria-hidden="true">
+<circle cx="500" cy="500" r="405" fill="#BFB196" opacity="0.94" filter="url(#rougher)"></circle>
+<circle cx="500" cy="500" r="418" fill="none" stroke="#1F4FA0" stroke-width="6" stroke-dasharray="300 40 120 70 60 30" opacity="0.75" filter="url(#rough)"></circle>
+<circle cx="500" cy="500" r="405" fill="none" stroke="#141413" stroke-width="16" filter="url(#rougher)"></circle>
+
+
+<path d="M260,330 C330,300 360,380 430,340" fill="none" stroke="#F2C12E" stroke-width="10" stroke-linecap="round" opacity="0.7" filter="url(#rough)"></path>
+<path d="M580,650 C640,700 700,630 760,690" fill="none" stroke="#1F4FA0" stroke-width="9" stroke-linecap="round" opacity="0.6" filter="url(#rough)"></path>
+<path d="M150,700 C330,560 420,760 640,600 S880,420 860,260" fill="none" stroke="#1F4FA0" stroke-width="30" stroke-linecap="round" opacity="0.35" filter="url(#brush)"></path>
+<path d="M240,180 C420,300 560,120 770,240" fill="none" stroke="#C8452C" stroke-width="18" stroke-linecap="round" opacity="0.45" filter="url(#brush)"></path>
+<path d="M330,860 C360,700 300,620 380,560" fill="none" stroke="#F2C12E" stroke-width="26" stroke-linecap="round" opacity="0.6" filter="url(#brush)"></path>
+<path d="M620,420 C700,380 650,330 730,300 M300,560 C260,600 320,640 270,690" fill="none" stroke="#141413" stroke-width="5" stroke-linecap="round" opacity="0.8" filter="url(#rougher)"></path>
+<path d="M660,223 L698,156 M777,340 L844,301 M777,660 L844,699 M660,777 L698,844 M340,777 L302,844 M223,660 L156,699 M223,340 L156,301 M340,223 L302,156" fill="none" stroke="#141413" stroke-width="17" stroke-linecap="round" filter="url(#rough)"></path>
+</g>
+
+<g aria-hidden="true" fill="#141413">
+<circle cx="120" cy="300" r="5"></circle><circle cx="138" cy="318" r="2.5"></circle><circle cx="96" cy="342" r="3"></circle>
+<circle cx="850" cy="160" r="6"></circle><circle cx="872" cy="182" r="3"></circle><circle cx="900" cy="140" r="2"></circle>
+<circle cx="760" cy="820" r="4"></circle><circle cx="742" cy="846" r="2"></circle><circle cx="790" cy="800" r="2.5"></circle>
+<circle cx="260" cy="860" r="5"></circle><circle cx="232" cy="880" r="2.5"></circle><circle cx="284" cy="842" r="3"></circle>
+<circle cx="610" cy="300" r="3"></circle><circle cx="380" cy="640" r="2.5"></circle><circle cx="640" cy="560" r="2"></circle>
+<circle cx="60" cy="720" r="4"></circle><circle cx="950" cy="760" r="5"></circle><circle cx="930" cy="790" r="2"></circle>
+</g>
+<g aria-hidden="true" fill="#F2C12E">
+<circle cx="900" cy="300" r="7"></circle><circle cx="925" cy="330" r="3"></circle><circle cx="420" cy="960" r="6"></circle><circle cx="80" cy="150" r="5"></circle><circle cx="640" cy="40" r="8"></circle><circle cx="660" cy="62" r="3"></circle>
+</g>
+<g aria-hidden="true" fill="#1F4FA0">
+<circle cx="110" cy="460" r="6"></circle><circle cx="90" cy="490" r="2.5"></circle><circle cx="560" cy="960" r="5"></circle><circle cx="380" cy="40" r="6"></circle><circle cx="975" cy="470" r="4"></circle>
+</g>
+<g aria-hidden="true" fill="#141413">
+<circle cx="560" cy="380" r="4"></circle><circle cx="420" cy="620" r="3"></circle><circle cx="690" cy="700" r="5"></circle><circle cx="300" cy="430" r="3"></circle><circle cx="20" cy="560" r="7"></circle><circle cx="990" cy="40" r="6"></circle><circle cx="500" cy="25" r="4"></circle>
+</g>
+<g aria-hidden="true" fill="#141413">
+<circle cx="40" cy="80" r="9"></circle><circle cx="66" cy="98" r="4"></circle><circle cx="20" cy="110" r="3"></circle><circle cx="960" cy="130" r="8"></circle><circle cx="982" cy="160" r="3.5"></circle><circle cx="930" cy="960" r="10"></circle><circle cx="905" cy="985" r="4"></circle><circle cx="70" cy="990" r="7"></circle><circle cx="985" cy="560" r="6"></circle><circle cx="15" cy="400" r="5"></circle><circle cx="820" cy="30" r="5"></circle><circle cx="200" cy="15" r="6"></circle>
+</g>
+<g aria-hidden="true" fill="#C8452C">
+<circle cx="960" cy="420" r="9"></circle><circle cx="30" cy="300" r="7"></circle><circle cx="350" cy="985" r="6"></circle><circle cx="760" cy="975" r="5"></circle>
+</g>
+<g aria-hidden="true" fill="#C8452C">
+<circle cx="880" cy="880" r="6"></circle><circle cx="150" cy="940" r="4"></circle><circle cx="610" cy="470" r="3"></circle>
+<circle cx="340" cy="250" r="4"></circle><circle cx="700" cy="390" r="3"></circle><circle cx="180" cy="610" r="5"></circle><circle cx="820" cy="560" r="3"></circle>
+</g>
+
+<g aria-hidden="true" filter="url(#rough)">
+<path d="M570,172 C615,128 680,118 735,138 C682,140 628,160 582,206 Z" fill="#F2C12E" opacity="0.95"></path>
+<path d="M428,228 C390,205 345,210 310,235 C350,222 385,232 420,252 Z" fill="#F2C12E" opacity="0.9"></path>
+<path d="M770,418 C800,370 850,345 905,345 C858,360 818,388 795,428 Z" fill="#1F4FA0" opacity="0.95"></path>
+<path d="M845,565 C880,600 930,612 975,600 C935,622 885,620 838,590 Z" fill="#F2C12E" opacity="0.95"></path>
+<path d="M428,830 C390,875 335,890 285,880 C335,872 380,850 418,812 Z" fill="#1F4FA0" opacity="0.95"></path>
+<path d="M572,770 C615,735 670,728 715,745 C672,748 625,765 584,800 Z" fill="#F2C12E" opacity="0.95"></path>
+<path d="M150,565 C120,610 80,630 35,630 C78,615 112,590 138,550 Z" fill="#1F4FA0" opacity="0.95"></path>
+<path d="M200,416 C185,370 150,340 105,330 C148,350 172,378 178,420 Z" fill="#F2C12E" opacity="0.9"></path>
+</g>
+<g aria-hidden="true" filter="url(#knife)">
+<path d="M822,758 L962,820 L953,843 L812,782 Z" fill="#141413" opacity="0.85"></path>
+<path d="M132,250 L22,208 L14,231 L124,273 Z" fill="#141413" opacity="0.85"></path>
+<path d="M100,862 L262,830 L267,851 L104,884 Z" fill="#EFE8DA" opacity="0.95"></path>
+<path d="M640,120 L800,96 L803,112 L644,138 Z" fill="#EFE8DA" opacity="0.9"></path>
+</g>
+<g transform="translate(500,210)">
+<g filter="url(#rough)">
+<circle cx="0" cy="0" r="85" data-fill="p12.fill" style="transition: fill 0.8s ease"></circle>
+</g>
+<circle cx="0" cy="0" r="85" fill="none" stroke="#141413" stroke-width="5" filter="url(#rough)"></circle>
+<text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#141413" data-op="p12.chaosOp" font-family="Space Grotesk, sans-serif">Chaos</text>
+<text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#FFFFFF" data-op="p12.orderOp" font-family="Space Grotesk, sans-serif">Order</text>
+</g>
+
+<g transform="translate(790,500)">
+<g filter="url(#rough)">
+<path d="M0,0 L0,-85 A85,85 0 1 1 -85,0 Z" data-fill="p3.a" style="transition: fill 0.8s ease"></path>
+<path d="M0,0 L-85,0 A85,85 0 0 1 0,-85 Z" data-fill="p3.b" style="transition: fill 0.8s ease"></path>
+</g>
+<circle cx="0" cy="0" r="85" fill="none" stroke="#141413" stroke-width="5" filter="url(#rough)"></circle>
+<g data-pos="p3.order" style="transition: transform 0.8s ease"><text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="700" fill="#FFFFFF" font-family="Space Grotesk, sans-serif">Order</text></g>
+<g data-pos="p3.chaos" style="transition: transform 0.8s ease"><text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="700" fill="#141413" font-family="Space Grotesk, sans-serif">Chaos</text></g>
+</g>
+
+<g transform="translate(500,790)">
+<g filter="url(#rough)">
+<path d="M0,0 L0,-85 A85,85 0 0 1 0,85 Z" data-fill="p6.a" style="transition: fill 0.8s ease"></path>
+<path d="M0,0 L0,85 A85,85 0 0 1 0,-85 Z" data-fill="p6.b" style="transition: fill 0.8s ease"></path>
+</g>
+<circle cx="0" cy="0" r="85" fill="none" stroke="#141413" stroke-width="5" filter="url(#rough)"></circle>
+<g data-pos="p6.order" style="transition: transform 0.8s ease"><text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#FFFFFF" font-family="Space Grotesk, sans-serif">Order</text></g>
+<g data-pos="p6.chaos" style="transition: transform 0.8s ease"><text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#141413" font-family="Space Grotesk, sans-serif">Chaos</text></g>
+</g>
+
+<g transform="translate(210,500)">
+<g filter="url(#rough)">
+<path d="M0,0 L0,-85 A85,85 0 0 1 85,0 Z" data-fill="p9.a" style="transition: fill 0.8s ease"></path>
+<path d="M0,0 L85,0 A85,85 0 1 1 0,-85 Z" data-fill="p9.b" style="transition: fill 0.8s ease"></path>
+</g>
+<circle cx="0" cy="0" r="85" fill="none" stroke="#141413" stroke-width="5" filter="url(#rough)"></circle>
+<g data-pos="p9.order" style="transition: transform 0.8s ease"><text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="700" fill="#FFFFFF" font-family="Space Grotesk, sans-serif">Order</text></g>
+<g data-pos="p9.chaos" style="transition: transform 0.8s ease"><text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="700" fill="#141413" font-family="Space Grotesk, sans-serif">Chaos</text></g>
+</g>
+</svg>
+
+<label id="hrL" style="position: absolute; top: 474px; width: 210px; height: 52px; display: block">
+<span class="sr">Hour hand text</span>
+<input class="hand" type="text" placeholder="hour" id="hrI" value="Humanity" style="box-sizing: border-box; width: 100%; height: 52px; border: none;  background: #141413; color: #F7F2E8; font-family: 'Kalam', cursive; font-weight: 700; font-size: 27px;  text-align: left">
+</label>
+
+<label id="mnL" style="position: absolute; top: 474px; width: 345px; height: 52px; display: block">
+<span class="sr">Minute hand text</span>
+<input class="hand" type="text" placeholder="minute" id="mnI" value="Empathy  Apathy  Entropy" style="box-sizing: border-box; width: 100%; height: 52px; border: none;  background: #141413; color: #F7F2E8; font-family: 'Kalam', cursive; font-weight: 700; font-size: 23px;  text-align: left; white-space: pre">
+</label>
+
+<div id="sec" aria-hidden="true" style="position: absolute; left: 450px; top: 498px; width: 420px; height: 4px; border-radius: 2px; background: #C8452C; transform-origin: 50px 50%;  pointer-events: none; box-shadow: 0 0 6px rgba(20,20,19,0.5)"></div>
+
+<div aria-hidden="true" style="position: absolute; left: 472px; top: 472px; width: 56px; height: 56px; border-radius: 50%; background: #141413; display: flex; align-items: center; justify-content: center">
+<div style="width: 18px; height: 18px; border-radius: 50%; background: #C8452C"></div>
+</div>
+</div>
+
+<script>
+(function () {
+  var Y = '#F2C12E', B = '#1F4FA0';
+  var art = document.getElementById('art');
+  function fit() {
+    var w = window.innerWidth, h = window.innerHeight, k = Math.min(w, h) / 1000;
+    art.style.transform = 'translate(' + (w - 1000 * k) / 2 + 'px,' + (h - 1000 * k) / 2 + 'px) scale(' + k + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+  function hand(angle, width, tipPad) {
+    var a = ((angle % 360) + 360) % 360;
+    if (a < 180) return { left: 500, origin: '0 50%', rot: a - 90, radius: '6px 26px 26px 6px', pad: '0 ' + tipPad + 'px 0 36px', align: 'right' };
+    return { left: 500 - width, origin: '100% 50%', rot: a - 270, radius: '26px 6px 6px 26px', pad: '0 36px 0 ' + tipPad + 'px', align: 'left' };
+  }
+  function applyHand(lab, inp, hd) {
+    lab.style.left = hd.left + 'px'; lab.style.transformOrigin = hd.origin; lab.style.transform = 'rotate(' + hd.rot.toFixed(2) + 'deg)';
+    inp.style.borderRadius = hd.radius; inp.style.padding = hd.pad; inp.style.textAlign = hd.align;
+  }
+  var hrL = document.getElementById('hrL'), hrI = document.getElementById('hrI');
+  var mnL = document.getElementById('mnL'), mnI = document.getElementById('mnI');
+  var sec = document.getElementById('sec');
+  function tick() {
+    var d = new Date(), h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
+    var min = m + s / 60, hr = (h % 12) + min / 60;
+    applyHand(hrL, hrI, hand(hr * 30, 210, 18));
+    applyHand(mnL, mnI, hand(min * 6, 345, 16));
+    sec.style.transform = 'rotate(' + (s * 6 - 90) + 'deg)';
+    var total = h * 3600 + m * 60 + s;
+    function flip(t) { return ((Math.floor((total - t) / 60) % 2) + 2) % 2 === 1; }
+    function pie(t, aPos, bPos) { var f = flip(t); return { a: f ? B : Y, b: f ? Y : B, order: f ? aPos : bPos, chaos: f ? bPos : aPos }; }
+    var f12 = flip(0);
+    var v = {
+      p12: { fill: f12 ? B : Y, orderOp: f12 ? 1 : 0, chaosOp: f12 ? 0 : 1 },
+      p3: pie(15, '30px, 34px', '-36px, -34px'),
+      p6: pie(30, '42px, 0px', '-42px, 0px'),
+      p9: pie(45, '36px, -34px', '-32px, 34px')
+    };
+    function get(path) { var p = path.split('.'); return v[p[0]][p[1]]; }
+    document.querySelectorAll('[data-fill]').forEach(function (el) { el.style.fill = get(el.getAttribute('data-fill')); });
+    document.querySelectorAll('[data-pos]').forEach(function (el) { el.style.transform = 'translate(' + get(el.getAttribute('data-pos')) + ')'; });
+    document.querySelectorAll('[data-op]').forEach(function (el) { el.setAttribute('opacity', get(el.getAttribute('data-op'))); });
+  }
+  tick();
+  setTimeout(function () { tick(); setInterval(tick, 1000); }, 1000 - (Date.now() % 1000));
+})();
+</script>
+</body>
+</html>
